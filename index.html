@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暑假沖繩遊民宿票選</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 React 與 ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- 載入 Babel 以在瀏覽器中編譯 JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // 將 Lucide 圖示轉換為獨立的 SVG 元件，讓 HTML 可以直接使用
+    const Building2 = ({ className }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+    );
+    const ExternalLink = ({ className }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+    );
+    const CheckCircle2 = ({ className }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+    );
+    const Trophy = ({ className }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    );
+    const Users = ({ className }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    );
+
+    // 初始旅館資料設定
+    const initialHotels = [
+      { id: 1, name: '候選旅館 1', url: 'https://reurl.cc/2aE3Ov', votes: 0, image: 'https://a0.muscache.com/im/pictures/bb4d2892-18c1-4c25-9ab2-b6b4d22f77f1.jpg?im_w=1440' },
+      { id: 2, name: '候選旅館 2', url: 'https://reurl.cc/DxoDp5', votes: 0, image: 'https://a0.muscache.com/im/pictures/miso/Hosting-1067652130736906032/original/a9d10ff5-c4d7-426d-a7e4-38ed3f80357c.jpeg?im_w=1440' },
+      { id: 3, name: '候選旅館 3', url: 'https://reurl.cc/3kemQ0', votes: 0, image: 'https://a0.muscache.com/im/pictures/miso/Hosting-589475541817381547/original/2e224e9d-6efe-43aa-ae77-a3cd0e6d6a08.jpeg?im_w=1440' },
+      { id: 4, name: '候選旅館 4', url: 'https://reurl.cc/WbvWoe', votes: 0, image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTE0MjM2MjEyODkxNzIxMzkwNg%3D%3D/original/7edfcc2f-3010-494e-a617-419af77acb6c.jpeg?im_w=720' },
+      { id: 5, name: '候選旅館 5', url: 'https://reurl.cc/epdabW', votes: 0, image: 'https://a0.muscache.com/im/pictures/miso/Hosting-920183659480836430/original/a97bca5c-bbad-4acc-a4f8-c5a32756e1c3.jpeg?im_w=720' },
+    ];
+
+    function App() {
+      const [hotels, setHotels] = useState(initialHotels);
+      const MAX_VOTES = 3; 
+      const [votedIds, setVotedIds] = useState([]);
+
+      const handleVote = (id) => {
+        if (votedIds.length >= MAX_VOTES || votedIds.includes(id)) return; 
+        
+        setHotels(hotels.map(hotel => 
+          hotel.id === id ? { ...hotel, votes: hotel.votes + 1 } : hotel
+        ));
+        setVotedIds([...votedIds, id]);
+      };
+
+      const resetVote = () => {
+        if (votedIds.length === 0) return;
+        setHotels(hotels.map(hotel => 
+          votedIds.includes(hotel.id) ? { ...hotel, votes: hotel.votes - 1 } : hotel
+        ));
+        setVotedIds([]);
+      };
+
+      const totalVotes = hotels.reduce((sum, hotel) => sum + hotel.votes, 0);
+      const maxVotes = Math.max(...hotels.map(h => h.votes), 0);
+
+      return (
+        <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
+          <div className="max-w-4xl mx-auto space-y-8">
+            
+            <div className="text-center space-y-4">
+              <div className="inline-flex items-center justify-center p-3 bg-blue-100 rounded-full mb-2">
+                <Building2 className="w-8 h-8 text-blue-600" />
+              </div>
+              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">
+                暑假沖繩遊民宿票選
+              </h1>
+              <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                請從以下五間精選旅館中，選出您最想入住的選擇！<br/>
+                <span className="text-blue-600 font-bold">每人最多可投 {MAX_VOTES} 票，您目前已投 {votedIds.length} 票。</span><br/>
+                您可以點擊「查看旅館」確認詳細資訊後再投下神聖的選票。
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+              <div className="flex items-center space-x-2 text-slate-700">
+                <Users className="w-5 h-5 text-blue-500" />
+                <span className="font-medium">目前總票數：{totalVotes} 票</span>
+              </div>
+              {votedIds.length > 0 && (
+                <button 
+                  onClick={resetVote}
+                  className="text-sm text-red-500 hover:text-red-600 hover:underline transition-colors font-medium cursor-pointer"
+                >
+                  重新投票
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {hotels.map((hotel) => {
+                const isVoted = votedIds.includes(hotel.id);
+                const isLeading = totalVotes > 0 && hotel.votes === maxVotes;
+                const percentage = totalVotes === 0 ? 0 : Math.round((hotel.votes / totalVotes) * 100);
+
+                return (
+                  <div 
+                    key={hotel.id} 
+                    className={`relative flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border-2 overflow-hidden
+                      ${isVoted ? 'border-blue-500 ring-2 ring-blue-200' : 'border-transparent hover:border-slate-200'}
+                    `}
+                  >
+                    {isLeading && (
+                      <div className="absolute top-0 right-0 bg-amber-400 text-amber-900 text-xs font-bold px-3 py-1 rounded-bl-lg flex items-center z-10 shadow-sm">
+                        <Trophy className="w-3 h-3 mr-1" /> 暫時領先
+                      </div>
+                    )}
+
+                    {hotel.image ? (
+                      <div className="w-full h-48 bg-slate-200 shrink-0">
+                        <img 
+                          src={hotel.image} 
+                          alt={hotel.name} 
+                          className="w-full h-full object-cover"
+                          onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/600x400/e2e8f0/64748b?text=No+Image' }}
+                        />
+                      </div>
+                    ) : (
+                      <div className="pt-6 flex justify-center w-full shrink-0">
+                        <div className={`p-4 rounded-full ${isVoted ? 'bg-blue-100' : 'bg-slate-100'}`}>
+                          <Building2 className={`w-8 h-8 ${isVoted ? 'text-blue-600' : 'text-slate-400'}`} />
+                        </div>
+                      </div>
+                    )}
+
+                    <div className={`p-6 flex-grow flex flex-col items-center text-center space-y-4 ${hotel.image ? 'pt-4' : ''}`}>
+                      <div className="space-y-1 w-full">
+                        <h3 className="text-xl font-bold text-slate-800">{hotel.name}</h3>
+                        <a 
+                          href={hotel.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-sm text-slate-500 hover:text-blue-600 transition-colors py-1"
+                        >
+                          查看旅館資訊 <ExternalLink className="w-3 h-3 ml-1" />
+                        </a>
+                      </div>
+
+                      <div className="w-full mt-2">
+                        <div className="flex justify-between text-sm font-medium mb-1">
+                          <span className="text-slate-600">{hotel.votes} 票</span>
+                          <span className="text-slate-500">{percentage}%</span>
+                        </div>
+                        <div className="w-full bg-slate-100 rounded-full h-2">
+                          <div 
+                            className="bg-blue-500 h-2 rounded-full transition-all duration-1000 ease-out"
+                            style={{ width: `${percentage}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-slate-50 border-t border-slate-100 mt-auto">
+                      <button
+                        onClick={() => handleVote(hotel.id)}
+                        disabled={votedIds.length >= MAX_VOTES && !isVoted}
+                        className={`w-full py-3 px-4 rounded-xl font-bold flex items-center justify-center transition-all duration-200
+                          ${isVoted 
+                            ? 'bg-blue-600 text-white shadow-md' 
+                            : (votedIds.length >= MAX_VOTES) 
+                              ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                              : 'bg-white border-2 border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-600 cursor-pointer'
+                          }
+                        `}
+                      >
+                        {isVoted ? (
+                          <>
+                            <CheckCircle2 className="w-5 h-5 mr-2" />
+                            已投票
+                          </>
+                        ) : (
+                          '投給這間'
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+          </div>
+        </div>
+      );
+    }
+
+    // 將 React 元件渲染到 HTML 網頁中
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
